@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Любимые сцены из фильмов
+{% endblock %}
+
+{% block content %}
+<h1 class="mb-5">Любимые сцены из фильмов</h1>
+
+<div class="row">
+  {% for scene in scenes %}
+    <div class="col-md-4">
+      <div class="card mb-3">
+          <div class="card-header fw-bold">{{ scene.title }}</div>
+          <div class="card-body">
+              <p class="badge bg-primary text-wrap">{{ scene.movie.director.name }}</p>
+              <p class="card-text">Фильм: <strong>{{ scene.movie.title }}</strong></p>
+              <p class="card-text">Длительность: {{ scene.duration }}</p>
+              <p class="card-text">Сцена №{{ scene.scene_number }}</p>
+              <p class="card-text">Год выпуска: {{ scene.movie.year }}</p>
+          </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

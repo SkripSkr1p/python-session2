@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Добавить фильм{% endblock %}
+
+{% block content %}
+  <h1>Добавить фильм</h1>
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label>Название</label>
+      <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Год</label>
+      <input type="text" name="year" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Режиссёр</label>
+      <select name="director" class="form-select">
+        {% for d in directors %}
+          <option value="{{ d.id }}">{{ d.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label>Постер фильма (PNG, JPG, JPEG, GIF, BMP)</label>
+      <input type="file" name="image" class="form-control" accept=".png,.jpg,.jpeg,.gif,.bmp">
+      <div class="form-text">Максимальный размер файла: 16MB</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+  </form>
+{% endblock %}

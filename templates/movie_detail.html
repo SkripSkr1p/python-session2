@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-4">
+      {% if movie.image_path %}
+        <img src="{{ url_for('uploaded_file', filename=movie.image_path.split('/')[-1]) }}" 
+             class="img-fluid rounded" 
+             alt="{{ movie.title }}">
+      {% else %}
+        <div class="bg-light d-flex align-items-center justify-content-center rounded" 
+             style="height: 300px;">
+          <span class="text-muted">Нет изображения</span>
+        </div>
+      {% endif %}
+    </div>
+    <div class="col-md-8">
+      <h1>{{ movie.title }} ({{ movie.year }})</h1>
+      <p>Режиссёр: {{ movie.director.name }}</p>
+    </div>
+  </div>
+
+  {% if current_user.is_authenticated %}
+    <a href="{{ url_for('add_scene', movie_id=movie.id) }}"
+       class="btn btn-success mb-3">+ Добавить сцену</a>
+  {% endif %}
+
+  <h3>Сцены</h3>
+  {% if scenes %}
+    <div class="list-group">
+      {% for scene in scenes %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>#{{ scene.scene_number }}</strong>
+            {{ scene.title }} ({{ scene.duration }})
+            - {{ scene.likes|length }} лайков
+          </div>
+          {% if current_user.is_authenticated %}
+          <form method="post">
+              <button
+              type="submit"
+              formaction="{{ url_for('like_scene', scene_id=scene.id) }}"
+              class="btn btn-sm btn-outline-danger">
+              Лайк
+              </button>
+          </form>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">
+      <p class="mb-0">У этого фильма пока нет сцен. <a href="{{ url_for('add_scene', movie_id=movie.id) }}">Добавить первую сцену</a></p>
+    </div>
+  {% endif %}
+{% endblock %}
